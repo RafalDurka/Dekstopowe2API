@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap API</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="app">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Roadmap API</p>
+            <h1>Graficzny panel do zarządzania roadmapą</h1>
+            <p class="lead">Dodawaj kategorie i zadania, edytuj je, przenoś między kategoriami i oznaczaj jako ukończone.</p>
+        </div>
+        <div class="hero-actions">
+            <a href="/swagger-ui.html" target="_blank" rel="noreferrer">Swagger UI</a>
+            <button id="refreshBtn" type="button">Odśwież</button>
+        </div>
+    </header>
+
+    <section class="grid">
+        <section class="card">
+            <h2>Dodaj kategorię</h2>
+            <form id="categoryForm" class="form">
+                <label>Nazwa
+                    <input name="name" type="text" placeholder="Np. Backend" required>
+                </label>
+                <label>Opis
+                    <textarea name="description" rows="3" placeholder="Krótki opis kategorii" required></textarea>
+                </label>
+                <button type="submit">Zapisz kategorię</button>
+            </form>
+            <div id="categoriesList" class="list"></div>
+        </section>
+
+        <section class="card">
+            <h2 id="itemFormTitle">Dodaj element roadmapy</h2>
+            <form id="itemForm" class="form">
+                <input type="hidden" name="id">
+                <label>Tytuł
+                    <input name="title" type="text" placeholder="Np. API CRUD" required>
+                </label>
+                <label>Opis
+                    <textarea name="description" rows="4" placeholder="Co trzeba zrobić?" required></textarea>
+                </label>
+                <label>Link do zdjęcia / video
+                    <input name="resourceUrl" type="url" placeholder="https://...">
+                </label>
+                <div class="two-cols">
+                    <label>Termin ukończenia
+                        <input name="dueDate" type="date">
+                    </label>
+                    <label>Priorytet
+                        <select name="priority">
+                            <option value="1">1 - wysoki</option>
+                            <option value="2">2</option>
+                            <option value="3" selected>3 - normalny</option>
+                            <option value="4">4</option>
+                            <option value="5">5 - niski</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="two-cols">
+                    <label>Status
+                        <select name="status">
+                            <option value="IDEA">Idea</option>
+                            <option value="PLANNED">Zaplanowane</option>
+                            <option value="IN_PROGRESS">W trakcie</option>
+                            <option value="DONE">Ukończone</option>
+                        </select>
+                    </label>
+                    <label>Kategoria
+                        <select name="categoryId" id="categorySelect" required></select>
+                    </label>
+                </div>
+                <div class="actions-row">
+                    <button type="submit">Zapisz element</button>
+                    <button type="button" id="cancelEditBtn" class="secondary hidden">Anuluj edycję</button>
+                </div>
+            </form>
+        </section>
+    </section>
+
+    <section class="card">
+        <div class="list-header">
+            <h2>Elementy roadmapy</h2>
+            <div class="filters">
+                <button type="button" class="filter active" data-filter="all">Wszystkie</button>
+                <button type="button" class="filter" data-filter="incomplete">Niewykonane</button>
+            </div>
+        </div>
+        <div id="itemsList" class="items"></div>
+    </section>
+
+    <div id="message" class="message" aria-live="polite"></div>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
